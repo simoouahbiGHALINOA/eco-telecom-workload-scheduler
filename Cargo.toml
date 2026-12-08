@@ -1,0 +1,12 @@
+[package]
+name = "eco-telecom-workload-scheduler"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
+name = "eco_telecom_workload_scheduler"
+path = "src/lib.rs"
+
+[[bin]]
+name = "eco-telecom-workload-scheduler"
+path = "src/main.rs"
