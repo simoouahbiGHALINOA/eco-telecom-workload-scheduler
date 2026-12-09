@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Rust scheduler for telecom maintenance windows, network changes, and element conflicts.">
+  <title>ECO Telecom Workload Scheduler</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 860px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; }
+    h1 { line-height: 1.15; } code { padding: .15rem .35rem; background: color-mix(in srgb, CanvasText 10%, Canvas); border-radius: .25rem; }
+    a { color: LinkText; } .card { padding: 1rem 1.25rem; border: 1px solid GrayText; border-radius: .6rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ECO Telecom Workload Scheduler</h1>
+    <p>Place telecom maintenance and network-change jobs into approved windows without overlapping work on shared network elements.</p>
+    <section class="card">
+      <h2>Scheduling guarantees</h2>
+      <ul>
+        <li>Maintenance-window bounds and allowed network elements are checked.</li>
+        <li>Priority controls order when jobs contend for the same element.</li>
+        <li>Disjoint elements can be worked on concurrently.</li>
+        <li>Jobs that cannot fit remain visible as typed deferrals.</li>
+      </ul>
+    </section>
+    <h2>Run locally</h2>
+    <p><code>cargo run</code> demonstrates a prioritized plan. Use <code>cargo test --all-targets</code> to validate scheduling behavior.</p>
+    <p><a href="architecture.md">Architecture</a> · <a href="https://github.com/simoouahbighalinoa/eco-telecom-workload-scheduler">Source repository</a></p>
+  </main>
+</body>
+</html>

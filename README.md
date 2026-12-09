@@ -1,10 +1,16 @@
-# eco-telecom-workload-scheduler
+# ECO Telecom Workload Scheduler
 
-A bounded workload scheduler with deadline, priority, and dependency-aware selection.
+A deterministic Rust planner for telecom maintenance and network-change jobs. It fits priority-ordered work into approved maintenance windows while preventing simultaneous changes to shared network elements.
 
-## Domain
+## Features
 
-This repository implements telecommunications operations behavior around circuits and service-event records.
+- Defines maintenance windows with allowed time ranges and network elements.
+- Schedules maintenance and network-change jobs at the earliest available minute in their selected window.
+- Gives higher-priority jobs first claim on conflicting network elements; ties are broken by job ID.
+- Allows concurrent work on disjoint network elements.
+- Defers work when it cannot fit and rejects invalid windows, references, or element assignments.
+
+Times are integer minutes from the service-day origin. Each job is assigned to one named window and occupies its listed elements for its full duration.
 
 ## Run
 
@@ -21,10 +27,12 @@ cargo test --all-targets
 cargo build --all-targets
 ```
 
-## Architecture
+## Library entry point
 
-- Typed Rust domain model
-- Explicit error types
-- Deterministic selection or integrity logic
-- Unit tests
-- GitHub Actions CI
+Provide maintenance windows and jobs to:
+
+```rust
+let result = eco_telecom_workload_scheduler::plan(&windows, &jobs)?;
+```
+
+The plan returns scheduled intervals and typed deferrals. See [`docs/architecture.md`](docs/architecture.md) and the [project page](https://simoouahbighalinoa.github.io/eco-telecom-workload-scheduler/).
