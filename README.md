@@ -1,38 +1,55 @@
-# ECO Telecom Workload Scheduler
+<div align="center">
 
-A deterministic Rust planner for telecom maintenance and network-change jobs. It fits priority-ordered work into approved maintenance windows while preventing simultaneous changes to shared network elements.
+# eco-telecom-workload-scheduler
 
-## Features
+**ECO-SYS | Telecom Workload Scheduler**
 
-- Defines maintenance windows with allowed time ranges and network elements.
-- Schedules maintenance and network-change jobs at the earliest available minute in their selected window.
-- Gives higher-priority jobs first claim on conflicting network elements; ties are broken by job ID.
-- Allows concurrent work on disjoint network elements.
-- Defers work when it cannot fit and rejects invalid windows, references, or element assignments.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-workload-scheduler/blob/main/LICENSE)
+[![Technology: Rust](https://img.shields.io/badge/Technology-Rust-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-workload-scheduler)
 
-Times are integer minutes from the service-day origin. Each job is assigned to one named window and occupies its listed elements for its full duration.
+</div>
 
-## Run
+---
+
+## Overview
+
+**eco-telecom-workload-scheduler** is the ECO-SYS project for workload scheduling. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
+
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Rust**.
 
 ```powershell
-cargo run
+cargo test
 ```
 
-## Validate
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-```powershell
-cargo fmt --all -- --check
-cargo clippy --all-targets -- -D warnings
-cargo test --all-targets
-cargo build --all-targets
-```
+## ECO-SYS integration
 
-## Library entry point
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
 
-Provide maintenance windows and jobs to:
+## License
 
-```rust
-let result = eco_telecom_workload_scheduler::plan(&windows, &jobs)?;
-```
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-telecom-workload-scheduler/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
 
-The plan returns scheduled intervals and typed deferrals. See [`docs/architecture.md`](docs/architecture.md) and the [project page](https://simoouahbighalinoa.github.io/eco-telecom-workload-scheduler/).
+---
+
+<div align="center">
+
+[Repository](https://github.com/simoouahbiGHALINOA/eco-telecom-workload-scheduler) | [README](https://github.com/simoouahbiGHALINOA/eco-telecom-workload-scheduler#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-telecom-workload-scheduler/blob/main/LICENSE)
+
+</div>
